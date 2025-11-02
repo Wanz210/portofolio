@@ -1,0 +1,432 @@
+/* Custom Styles for structure and aesthetics */
+:root {
+    --color-primary: #3b82f6; /* Blue 500 */
+    --color-secondary: #ec4899; /* Pink 500 */
+    --color-tertiary: #10b981; /* Emerald 500 */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    
+    /* === INI BAGIAN YANG DIUBAH === */
+    /* Mengganti background-color solid dengan gradien */
+    background: linear-gradient(135deg, #0765e0a4 0%, #e1077f84 50%, #06e17b84 100%);
+    background-attachment: fixed; /* Membuat gradien tetap di tempat saat scroll */
+    /* === AKHIR BAGIAN YANG DIUBAH === */
+}
+
+.navbar {
+    background-color: rgba(255, 255, 255, 0.553);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 115px; /* Ukuran ini sudah dipertahankan */
+    width: auto;
+}
+
+.nav-link {
+    padding: 0.5rem 1rem;
+    color: #4b5563; /* Gray 600 */
+    font-weight: 500;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.nav-link[data-page="page-virtsa"].active {
+    color: var(--color-secondary);
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+.nav-link[data-page="page-dhea"].active {
+    color: var(--color-tertiary);
+    border-bottom: 2px solid var(--color-tertiary);
+}
+
+.hamburger-btn {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #374151; /* Gray 700 */
+}
+
+@media (min-width: 768px) {
+    .nav-links-desktop {
+        display: flex;
+    }
+    .hamburger-btn, .mobile-menu {
+        display: none !important;
+    }
+    .navbar-container {
+        padding: 0.75rem 1.5rem;
+    }
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background-color: white;
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb; /* Gray 200 */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05);
+}
+
+.mobile-menu a {
+    padding: 0.75rem 1.5rem;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+/* Main Content Styling */
+.main-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.page-content.active-page {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Styles */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+    background-color: rgba(255, 255, 255, 0.534);
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.hero-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 5px solid var(--color-primary);
+}
+
+/* Specific colors for hero borders */
+#hero-iwan .hero-image { border-color: var(--color-primary); }
+#hero-virtsa .hero-image { border-color: var(--color-secondary); }
+#hero-dhea .hero-image { border-color: var(--color-tertiary); }
+
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937; /* Gray 800 */
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: #6b7280; /* Gray 500 */
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================== */
+/* ==== INI BAGIAN YANG DIPERBAIKI (SOCIAL-LINKS) ==== */
+/* ============================================== */
+.social-links {
+    display: flex; /* Menggunakan flexbox untuk mengatur item */
+    justify-content: center; /* Pusatkan item secara horizontal */
+    gap: 1.5rem; /* Memberi jarak antar ikon */
+    flex-wrap: wrap; /* Memungkinkan ikon untuk wrap ke baris baru jika terlalu banyak */
+}
+
+.social-icon-item { /* Kelas baru untuk setiap item ikon + teks */
+    display: flex;
+    flex-direction: column; /* Ikon di atas teks */
+    align-items: center; /* Pusatkan ikon dan teks */
+    text-decoration: none; /* Hapus garis bawah */
+    color: #4b5563; /* Warna default */
+    transition: color 0.2s;
+}
+
+.social-icon-item ion-icon {
+    font-size: 2rem; /* Ukuran ikon yang lebih besar */
+    margin-bottom: 0.25rem; /* Jarak antara ikon dan teks */
+}
+
+.social-icon-item span {
+    font-size: 0.875rem; /* Ukuran teks nama platform */
+    font-weight: 500;
+}
+
+/* Hover effects */
+.social-icon-item:hover {
+    color: var(--color-primary); /* Warna hover default (untuk Iwan) */
+}
+
+/* Specific hover colors for Virtsa and Dhea */
+#hero-virtsa .social-icon-item:hover {
+    color: var(--color-secondary) !important;
+}
+
+#hero-dhea .social-icon-item:hover {
+    color: var(--color-tertiary) !important;
+}
+/* ============================================== */
+/* ==== AKHIR BAGIAN YANG DIPERBAIKI ==== */
+/* ============================================== */
+
+
+.about-section, .experience-section, .skills-section, .contact-section {
+    padding: 2.5rem 0;
+    margin-bottom: 2rem;
+    background-color: rgba(255, 255, 255, 0.426);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+}
+
+.about-section {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.about-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.about-image, .about-text {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .about-section, .about-section.reverse {
+        flex-direction: column;
+    }
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Grid Styles */
+.grid-container-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.grid-item {
+    background-color: #f9fafbd1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.grid-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.grid-item-content {
+    padding: 1rem;
+}
+
+.grid-item-content h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.grid-item-content p {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.skill-item {
+    text-align: center;
+    width: 100px;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: #f3f4f6;
+    transition: background-color 0.2s;
+}
+
+.skill-item:hover {
+    background-color: #e5e7eb28;
+}
+
+.skill-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin: 0 auto 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.skill-item p {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+/* Contact Form */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    background-color: #f9fafb;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+.btn-primary:hover { background-color: #2563eb; }
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: white;
+}
+.btn-secondary:hover { background-color: #db2777; }
+
+.btn-tertiary {
+    background-color: var(--color-tertiary);
+    color: white;
+}
+.btn-tertiary:hover { background-color: #059669; }
+
+/* Footer */
+.footer {
+    background-color: #1f2937; /* Gray 800 */
+    color: white;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+.footer .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.footer-socials a {
+    color: white;
+}
+
+@media (min-width: 768px) {
+    .footer .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
